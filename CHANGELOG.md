@@ -29,3 +29,11 @@
 - CI now runs the repository check pipeline and a production Turbopack build.
 - Locale switching now preserves both query strings and URL hash fragments.
 - Command Palette theme state now matches the Theme Toggle hydration fallback.
+
+
+## CI workflow correction — 2026-12-03
+
+- Removed repository write permissions and CI-originated commits.
+- Prevented CI from pushing a lockfile commit that could cancel or recursively trigger its own workflow.
+- Kept lockfile generation inside the current run only when no reviewed lockfile is present.
+- CI now installs dependencies, runs the quality checks, and builds without modifying the repository.

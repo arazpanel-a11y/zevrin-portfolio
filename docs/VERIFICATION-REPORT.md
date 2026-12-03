@@ -28,4 +28,4 @@ The artifact runtime has Node.js `22.16.0`, no project dependencies, and cannot 
 
 ## CI automation added
 
-A GitHub Actions workflow now provisions the pinned Node.js 26.13.1 LTS and pnpm 12.25.1 toolchain, creates and commits the initial `pnpm-lock.yaml` on `main`, installs from the resulting lockfile, then runs lint, TypeScript, locale/JSON checks and a production Turbopack build. The workflow is the authoritative dependency-backed verification path because this artifact runtime has no npm registry network access.
+A GitHub Actions workflow now provisions the pinned Node.js 26.13.1 LTS and pnpm 12.25.1 toolchain, generates a temporary lockfile only when absent, installs dependencies, then runs lint, TypeScript, locale/JSON checks and a production Turbopack build without writing to the repository. The workflow is the authoritative dependency-backed verification path because this artifact runtime has no npm registry network access.

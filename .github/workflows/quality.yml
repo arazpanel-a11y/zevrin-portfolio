@@ -7,8 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# CI is read-only. It must never push commits back to the repository.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: quality-${{ github.ref }}
@@ -23,8 +24,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Node.js LTS
         uses: actions/setup-node@v4
@@ -37,23 +36,17 @@ jobs:
           version: 12.25.1
           run_install: false
 
-      # The initial Phase 01 archive intentionally contains no generated lockfile.
-      # Generate it in a reproducible Node/pnpm environment, then commit it on main.
-      - name: Generate or refresh pnpm lockfile
-        run: pnpm install --lockfile-only --no-frozen-lockfile
-
-      - name: Commit lockfile on main
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      # The initial source archive intentionally has no lockfile. Generate it
+      # inside this run only; never commit or push from a CI job. Once a
+      # reviewed pnpm-lock.yaml is committed, this step reuses that lockfile.
+      - name: Generate lockfile when absent
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pnpm-lock.yaml
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: generate reproducible pnpm lockfile"
-            git push origin HEAD:main
+          if [ ! -f pnpm-lock.yaml ]; then
+            pnpm install --lockfile-only --no-frozen-lockfile
           fi
 
-      - name: Install dependencies from lockfile
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Lint, typecheck and validate content

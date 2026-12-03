@@ -66,7 +66,7 @@ pnpm build
 pnpm start
 ```
 
-The first GitHub Actions run generates `pnpm-lock.yaml` with the pinned Node.js and pnpm versions and commits it to `main`. Every subsequent CI run installs with `pnpm install --frozen-lockfile`. Vercel should use the committed lockfile for deterministic deployments.
+If `pnpm-lock.yaml` is not present, GitHub Actions generates a temporary lockfile for that run and installs from it. CI is read-only and never pushes commits to `main`. For reproducible local and Vercel installs, generate and commit the lockfile from the project root with `pnpm install --lockfile-only --no-frozen-lockfile`, then commit `pnpm-lock.yaml`.
 
 ## Phase 01 features
 
@@ -121,7 +121,7 @@ Copy `.env.example` to `.env.local`. Phase 01 only needs `NEXT_PUBLIC_SITE_URL`;
 - `docs/CONTENT-MODEL.md`: content model and truthfulness rules
 - `docs/PERFORMANCE-BUDGET.md`: performance budgets and 3D guardrails
 - `docs/VERIFICATION-REPORT.md`: checks completed and environment blockers
-- `.github/workflows/quality.yml`: automatic lockfile generation, lint, typecheck and production build gate
+- `.github/workflows/quality.yml`: read-only lockfile preparation, lint, typecheck and production build gate
 - `docs/PHASE-01-ACCEPTANCE.md`: acceptance checklist and verification status
 
 ## Deployment
