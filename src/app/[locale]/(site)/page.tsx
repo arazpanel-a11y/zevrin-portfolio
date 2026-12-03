@@ -1,3 +1,2 @@
-export const instant = false;
-import {Hero} from "@/components/home/hero";
-export default function HomePage(){return <main><Hero/></main>}
+import {HomeExperience} from "@/components/portfolio/home-experience";export const instant=false;type Locale="fa"|"en";
+export default async function Page({params}:{params:Promise<{locale:string}>}){const {locale}=await params;return <HomeExperience locale={(locale==="en"?"en":"fa") as Locale}/>}

@@ -1,0 +1,3 @@
+import type {ReactNode} from "react";import {Container} from "@/components/ui/container";
+export function Section({eyebrow,title,lead,action,children}:{eyebrow?:string;title:string;lead:string;action?:ReactNode;children:ReactNode}){return <section className="portfolio-section"><Container><header className="section-head"><div>{eyebrow&&<p className="section-kicker">{eyebrow}</p>}<h2>{title}</h2><p>{lead}</p></div>{action}</header>{children}</Container></section>}
+export function Card({children,className=""}:{children:ReactNode;className?:string}){return <article className={`lux-card ${className}`}>{children}</article>}

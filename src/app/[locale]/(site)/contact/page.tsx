@@ -1,7 +1,2 @@
-import { SectionPage } from "@/components/sections/section-page";
-import { setLocaleFromParams } from "@/i18n/locale";
-
-export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
-  const locale = await setLocaleFromParams(params);
-  return <SectionPage locale={locale} namespace="contact" />;
-}
+import {InteriorPage} from "@/components/portfolio/interior-page";export const instant=false;type Locale="fa"|"en";
+export default async function Page({params}:{params:Promise<{locale:string}>}){const {locale}=await params;return <InteriorPage locale={(locale==="en"?"en":"fa") as Locale} kind="contact"/>}
