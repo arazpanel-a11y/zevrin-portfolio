@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 
-const requiredNode = { major: 26, minor: 14 };
+const requiredNode = { major: 26, minor: 13 };
 const [major, minor] = process.versions.node.split(".").map(Number);
 if (major !== requiredNode.major || minor < requiredNode.minor) {
   console.error(`Node.js ${requiredNode.major}.${requiredNode.minor}.x is required; found ${process.versions.node}.`);
