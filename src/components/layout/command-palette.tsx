@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Command } from "cmdk";
 import {
@@ -36,6 +36,11 @@ const navigationCommands = [
   { key: "contact", href: "/contact", icon: ArrowUpRight },
 ] as const;
 
+
+const subscribeToMountState = () => () => undefined;
+const getMountedSnapshot = () => true;
+const getServerMountedSnapshot = () => false;
+
 export function CommandPalette() {
   const t = useTranslations("command");
   const nav = useTranslations("navigation");
@@ -44,9 +49,8 @@ export function CommandPalette() {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(subscribeToMountState, getMountedSnapshot, getServerMountedSnapshot);
 
-  useEffect(() => setMounted(true), []);
 
   const runNavigation = useCallback(
     (href: string) => {
