@@ -37,3 +37,12 @@
 - Prevented CI from pushing a lockfile commit that could cancel or recursively trigger its own workflow.
 - Kept lockfile generation inside the current run only when no reviewed lockfile is present.
 - CI now installs dependencies, runs the quality checks, and builds without modifying the repository.
+
+
+## 2026-12-03 — Locale prerender stabilization
+
+- Added a shared route-locale resolver that validates the locale and calls `setRequestLocale` at each localized page and site-layout boundary before translated Server Components render.
+- Removed request-context `getLocale()` calls from the Home content tree; the validated locale is now passed explicitly to Home and Hero.
+- Moved the localized not-found UI to the existing client message provider to avoid an unscoped server translation lookup in the not-found boundary.
+- Enabled Next.js `partialPrefetching` alongside `cacheComponents`, as required for the current Cache Components configuration.
+- Re-ran JSON validation, locale-message parity and TypeScript/TSX syntax checks. A dependency-backed production build is still required to confirm the Vercel result.

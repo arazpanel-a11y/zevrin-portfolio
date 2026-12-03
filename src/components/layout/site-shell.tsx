@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
+import type { AppLocale } from "@/i18n/routing";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 
-export async function SiteShell({ children }: { children: ReactNode }) {
-  const t = await getTranslations("actions");
+export async function SiteShell({ children, locale }: { children: ReactNode; locale: AppLocale }) {
+  const t = await getTranslations({ locale, namespace: "actions" });
 
   return (
     <div id="top" className="min-h-screen">
@@ -13,7 +14,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       <main id="main-content" tabIndex={-1} className="min-h-[65vh] outline-none">
         {children}
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </div>
   );
 }

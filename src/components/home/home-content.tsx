@@ -1,5 +1,6 @@
 import { ArrowUpLeft, ArrowUpRight, Layers3, Orbit, Workflow } from "lucide-react";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import type { AppLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { Hero } from "@/components/home/hero";
 import { Reveal } from "@/components/motion/reveal";
@@ -7,16 +8,15 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/content";
 
-export async function HomeContent() {
-  const t = await getTranslations("home");
-  const locale = await getLocale();
+export async function HomeContent({ locale }: { locale: AppLocale }) {
+  const t = await getTranslations({ locale, namespace: "home" });
   const isPersian = locale === "fa";
   const Arrow = isPersian ? ArrowUpLeft : ArrowUpRight;
   const publishedProjects = projects.filter((project) => project.status === "published" && project.featured);
 
   return (
     <>
-      <Hero />
+      <Hero locale={locale} />
 
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <Reveal>

@@ -17,11 +17,12 @@
 - [x] Metadata, robots and sitemap foundations
 - [x] AGENTS, README, CHANGELOG and architecture docs
 - [x] GitHub Actions quality gate with pinned Node/pnpm and lockfile generation
+- [x] Per-route next-intl locale registration for Cache Components and Partial Prefetching
 
 ## Verification
 
 - [x] JSON files parse
-- [x] TypeScript/TSX syntax transpilation check (46 files)
+- [x] TypeScript/TSX syntax transpilation check (47 files)
 - [x] ZIP archive integrity check
 - [ ] Dependency installation — delegated to GitHub Actions because the artifact environment cannot resolve the npm registry
 - [ ] Full TypeScript typecheck — requires installed project dependencies

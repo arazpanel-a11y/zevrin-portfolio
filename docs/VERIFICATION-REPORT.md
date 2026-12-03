@@ -13,9 +13,17 @@ Date: 2026-12-03
 
 - JSON validation: passed (13 JSON files).
 - Persian/English message-key parity: passed (86 matching keys).
-- TypeScript/TSX syntax transpilation: passed (46 source files, zero syntax diagnostics).
+- TypeScript/TSX syntax transpilation: passed (47 source files, zero syntax diagnostics).
 - `package.json` metadata and exact pnpm version: checked.
 - ZIP archive integrity: checked after packaging.
+
+## Build-failure remediation included in the latest source revision
+
+- Added `setRequestLocale` at each localized page and the public-site layout boundary, and passed the validated locale explicitly to translated Server Components.
+- Passed the validated locale explicitly through the Home and Hero components instead of reading it from request context inside the component tree.
+- Changed the localized not-found view to use the existing client-side message provider.
+- Enabled `partialPrefetching: true` alongside `cacheComponents: true` to remove the Next.js configuration warning.
+- These are source-level corrections for the reported `/fa/about` prerender failure; they are not represented as a successful production build until the updated commit passes the remote build.
 
 ## Checks not claimed as passed
 

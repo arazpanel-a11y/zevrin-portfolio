@@ -1,5 +1,7 @@
 import { SectionPage } from "@/components/sections/section-page";
+import { setLocaleFromParams } from "@/i18n/locale";
 
-export default function ResumePage() {
-  return <SectionPage namespace="resume" />;
+export default async function ResumePage({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = await setLocaleFromParams(params);
+  return <SectionPage locale={locale} namespace="resume" />;
 }

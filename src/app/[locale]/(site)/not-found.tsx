@@ -1,9 +1,11 @@
-import { getTranslations } from "next-intl/server";
+"use client";
+
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 
-export default async function NotFound() {
-  const t = await getTranslations("errors");
+export default function NotFound() {
+  const t = useTranslations("errors");
   return (
     <main className="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-center justify-center px-5 py-20 text-center">
       <p className="font-mono text-7xl font-black tracking-tighter text-accent">404</p>

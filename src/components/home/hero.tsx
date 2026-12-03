@@ -1,12 +1,12 @@
 import { ArrowDown, ArrowUpLeft, ArrowUpRight, Sparkles } from "lucide-react";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import type { AppLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
 
-export async function Hero() {
-  const t = await getTranslations("home");
-  const locale = await getLocale();
+export async function Hero({ locale }: { locale: AppLocale }) {
+  const t = await getTranslations({ locale, namespace: "home" });
   const isPersian = locale === "fa";
   const Arrow = isPersian ? ArrowUpLeft : ArrowUpRight;
 

@@ -1,14 +1,17 @@
 import { getTranslations } from "next-intl/server";
+import type { AppLocale } from "@/i18n/routing";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Reveal } from "@/components/motion/reveal";
 import { FileSearch } from "lucide-react";
 
 export async function SectionPage({
   namespace,
+  locale,
 }: {
+  locale: AppLocale;
   namespace: "about" | "projects" | "skills" | "resume" | "blog" | "assistant" | "contact";
 }) {
-  const t = await getTranslations(`sections.${namespace}`);
+  const t = await getTranslations({ locale, namespace: `sections.${namespace}` });
 
   return (
     <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 lg:py-28">

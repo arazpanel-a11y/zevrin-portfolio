@@ -1,5 +1,7 @@
 import { SectionPage } from "@/components/sections/section-page";
+import { setLocaleFromParams } from "@/i18n/locale";
 
-export default function ContactPage() {
-  return <SectionPage namespace="contact" />;
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = await setLocaleFromParams(params);
+  return <SectionPage locale={locale} namespace="contact" />;
 }
