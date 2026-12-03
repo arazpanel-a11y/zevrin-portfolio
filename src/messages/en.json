@@ -1,0 +1,120 @@
+{
+  "metadata": {
+    "title": "ZEVRIN | Personal Portfolio",
+    "description": "The personal portfolio of ZEVRIN — a space for projects, experiences and digital ideas."
+  },
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "resume": "Resume",
+    "blog": "Blog",
+    "assistant": "AI Assistant",
+    "contact": "Contact",
+    "primary": "Primary navigation",
+    "mobile": "Mobile navigation"
+  },
+  "actions": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "changeLanguage": "Change language",
+    "changeTheme": "Change theme",
+    "openCommandCenter": "Open command center",
+    "skipToContent": "Skip to main content"
+  },
+  "theme": {
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "home": {
+    "eyebrow": "ZEVRIN PERSONAL PORTFOLIO",
+    "titleLine1": "Ideas,",
+    "titleLine2": "shaped for the",
+    "titleAccent": "digital world.",
+    "description": "A space for projects, experiences and notes on designing and building digital products.",
+    "viewProjects": "Explore projects",
+    "contact": "Start a conversation",
+    "scroll": "Scroll to explore",
+    "selectedWork": "Selected work",
+    "selectedWorkDescription": "Real projects and case studies will appear here once verified content has been added.",
+    "emptyProjects": "No projects have been published yet.",
+    "exploreProjects": "Go to projects",
+    "principleTitle": "Thoughtful work, beyond the code.",
+    "principleDescription": "A place to explore the process, decisions and details behind digital experiences.",
+    "pillDesign": "Experience design",
+    "pillEngineering": "Product engineering",
+    "pillExperiments": "Experiments & learning",
+    "approachLabel": "THE APPROACH",
+    "nextStep": "NEXT STEP"
+  },
+  "sections": {
+    "about": {
+      "title": "About",
+      "description": "The personal introduction, professional journey and working approach will live here once verified information is provided.",
+      "empty": "Profile information has not been completed yet."
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Selected work, technical details and case studies will be published on this page.",
+      "empty": "No projects have been added yet."
+    },
+    "skills": {
+      "title": "Skills",
+      "description": "Skills and tools will be presented with evidence and relevant work samples.",
+      "empty": "Skills information has not been completed yet."
+    },
+    "resume": {
+      "title": "Resume",
+      "description": "Work experience, education and Persian and English resume files will be available here.",
+      "empty": "A resume file will only be added after the real document is provided."
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Persian and English articles and notes on technology, design and development.",
+      "empty": "There are no articles ready for publication yet."
+    },
+    "assistant": {
+      "title": "AI Assistant",
+      "description": "A source-grounded assistant connected to verified site content will be implemented in Phase 04.",
+      "empty": "The AI integration is not active yet."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "A secure contact form and verified contact channels will be enabled once valid details are provided.",
+      "empty": "No public contact details have been added yet."
+    }
+  },
+  "command": {
+    "title": "ZEVRIN Command Center",
+    "placeholder": "Search or run a command...",
+    "empty": "No results found.",
+    "navigation": "Navigation",
+    "actions": "Actions",
+    "open": "Open page",
+    "viewResume": "View resume",
+    "downloadResume": "Download resume (file not added yet)",
+    "contact": "Go to contact page",
+    "switchToEnglish": "Switch language to English",
+    "switchToPersian": "Switch language to Persian",
+    "themeDark": "Enable dark theme",
+    "themeLight": "Enable light theme",
+    "hint": "Press Ctrl/⌘ + K to open the command center.",
+    "close": "Close"
+  },
+  "footer": {
+    "note": "A personal portfolio and a space for projects and ideas.",
+    "copyright": "All rights reserved.",
+    "backToTop": "Back to top"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "description": "This section could not be loaded. Please try again.",
+    "retry": "Try again",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The requested page does not exist or may have moved.",
+    "backHome": "Back to home"
+  }
+}
