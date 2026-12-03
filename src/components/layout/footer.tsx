@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 
 export async function Footer({ locale }: { locale: AppLocale }) {
   const t = await getTranslations({ locale, namespace: "footer" });
-  const year = new Date().getFullYear();
+  const year = 2026;
 
   return (
     <footer className="border-t border-border/80">
