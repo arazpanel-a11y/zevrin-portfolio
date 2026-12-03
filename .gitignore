@@ -16,38 +16,7 @@ pnpm-debug.log*
 
 *.tsbuildinfo
 
-node_modules/
-.next/
-.vercel/
-.env
-.env.*
-!.env.example
+# Local secret files
+*.pem
+*.key
 *.local
-*.pem
-*.key
-*.log
-coverage/
-dist/
-build/
-
-node_modules/
-.next/
-.vercel/
-.env
-.env.*
-!.env.example
-*.local
-*.pem
-*.key
-*.log
-coverage/
-dist/
-build/
-node_modules/
-.next/
-.vercel/
-.env
-.env.*
-!.env.example
-*.pem
-*.key

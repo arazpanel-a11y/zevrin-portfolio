@@ -1,21 +1,15 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useIsMounted } from "@/hooks/use-is-mounted";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 
-
-const subscribeToMountState = () => () => undefined;
-const getMountedSnapshot = () => true;
-const getServerMountedSnapshot = () => false;
-
 export function ThemeToggle() {
   const t = useTranslations("theme");
   const { resolvedTheme, setTheme } = useTheme();
-  const mounted = useSyncExternalStore(subscribeToMountState, getMountedSnapshot, getServerMountedSnapshot);
-
+  const mounted = useIsMounted();
 
   const isDark = !mounted || resolvedTheme === "dark";
 

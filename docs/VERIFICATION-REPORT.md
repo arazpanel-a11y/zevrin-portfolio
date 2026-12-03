@@ -2,27 +2,26 @@
 
 Date: 2026-12-03
 
-## Environment constraints
+## Runtime and deployment findings
 
-- Artifact runtime Node.js: `v22.16.0`; project target: Node.js `26.14.0` LTS.
-- pnpm was not installed/activated in the artifact runtime.
-- DNS resolution for `registry.npmjs.org` failed, so package installation was unavailable.
-- No installed Next.js, React, next-intl, Zod or other project dependencies were present.
+- Vercel remote build used Node.js `26.13.1` and pnpm `12.25.1`.
+- Dependency installation completed after explicitly allowing build scripts only for `@parcel/watcher@2.6.0` and `@swc/core@1.16.22`.
+- Next.js `16.5.0` was detected by Vercel; this is the stable release published on 2026-12-02.
+- The first lint run identified two `react-hooks/set-state-in-effect` violations in the Command Palette and Theme Toggle. Both components now use a shared `useSyncExternalStore`-based mount hook instead of synchronous state updates in effects.
 
-## Checks completed
+## Checks completed in the artifact environment
 
-- TypeScript/TSX syntax transpilation: passed for all source `.ts`/`.tsx` files (48 source/config files parsed).
-- Locale key parity: passed (`fa.json` and `en.json`, 86 matching keys after current additions).
-- JSON parse validation: passed for all project JSON files.
-- Exact direct dependency pins: checked; no semver ranges are used.
-- ZIP integrity: checked after archive creation.
+- JSON validation: passed (13 JSON files).
+- Persian/English message-key parity: passed (86 matching keys).
+- TypeScript/TSX syntax transpilation: passed (46 source files, zero syntax diagnostics).
+- `package.json` metadata and exact pnpm version: checked.
+- ZIP archive integrity: checked after packaging.
 
 ## Checks not claimed as passed
 
-- `pnpm install`
-- `pnpm typecheck` with installed project types
-- `pnpm lint`
-- `pnpm build` / Turbopack production build
-- Browser, E2E, axe and Lighthouse tests
+- Full ESLint run after the mount-hook correction.
+- Dependency-backed TypeScript typecheck.
+- Next.js/Turbopack production build.
+- Browser, E2E, axe and Lighthouse tests.
 
-These checks must be run after `pnpm install` in an internet-enabled environment using Node.js `26.14.0` and pnpm `12.25.1`. Generate and commit `pnpm-lock.yaml` at that time. The archive intentionally does not contain a fabricated or incomplete lockfile.
+The artifact runtime has Node.js `22.16.0`, no project dependencies, and cannot resolve `registry.npmjs.org`; therefore a complete dependency installation and production build cannot be executed here. The next Vercel deployment must confirm lint, typecheck and production build. Do not mark Phase 01 as build-verified until those remote checks pass.

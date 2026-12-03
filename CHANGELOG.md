@@ -11,3 +11,12 @@
 - Added Cache Components configuration and initial SEO metadata, robots and sitemap foundations.
 - Added contributor/AI-agent guidance and project architecture documentation.
 - Dependency installation and production build remain pending because the artifact environment could not resolve the npm registry.
+
+
+## 2026-12-03 — Build stabilization
+
+- Added a shared `useIsMounted` hook based on `useSyncExternalStore` to avoid synchronous state updates inside React effects during hydration.
+- Updated both Command Palette and Theme Toggle to use the shared hook.
+- Aligned the Node.js engine and environment check with the Node.js 26.13.1 LTS runtime reported by Vercel.
+- Added a narrow pnpm `allowBuilds` policy for `@parcel/watcher` and `@swc/core`; no blanket build-script approval.
+- Re-ran JSON, locale parity and TS/TSX syntax checks. Full lint, typecheck and production build remain pending a fresh remote deployment.

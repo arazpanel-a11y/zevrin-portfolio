@@ -10,7 +10,7 @@ This package contains the Phase 01 source foundation, design system, localized r
 
 ## Requirements
 
-- Node.js `26.13.1` LTS (26.x)
+- Node.js `26.13.1` LTS baseline (26.x; Vercel runtime observed: 26.13.1)
 - pnpm `12.25.1`
 - Git
 

@@ -20,11 +20,11 @@
 ## Verification
 
 - [x] JSON files parse
-- [x] TypeScript/TSX syntax transpilation check
+- [x] TypeScript/TSX syntax transpilation check (46 files)
 - [x] ZIP archive integrity check
 - [ ] Dependency installation — blocked by DNS/network restrictions in artifact environment
 - [ ] Full TypeScript typecheck — requires installed project dependencies
-- [ ] ESLint — requires installed project dependencies
+- [ ] ESLint after the shared hydration-hook correction — requires installed project dependencies and a fresh Vercel run
 - [ ] Next.js production build — requires installed project dependencies
 - [ ] Browser E2E and Lighthouse — scheduled for Phase 05
 
