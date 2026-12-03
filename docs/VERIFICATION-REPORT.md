@@ -25,3 +25,7 @@ Date: 2026-12-03
 - Browser, E2E, axe and Lighthouse tests.
 
 The artifact runtime has Node.js `22.16.0`, no project dependencies, and cannot resolve `registry.npmjs.org`; therefore a complete dependency installation and production build cannot be executed here. The next Vercel deployment must confirm lint, typecheck and production build. Do not mark Phase 01 as build-verified until those remote checks pass.
+
+## CI automation added
+
+A GitHub Actions workflow now provisions the pinned Node.js 26.13.1 LTS and pnpm 12.25.1 toolchain, creates and commits the initial `pnpm-lock.yaml` on `main`, installs from the resulting lockfile, then runs lint, TypeScript, locale/JSON checks and a production Turbopack build. The workflow is the authoritative dependency-backed verification path because this artifact runtime has no npm registry network access.

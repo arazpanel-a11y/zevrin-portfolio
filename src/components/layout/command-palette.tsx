@@ -69,12 +69,12 @@ export function CommandPalette() {
 
   const switchLocale = () => {
     const nextLocale: AppLocale = locale === "fa" ? "en" : "fa";
-    const query = typeof window === "undefined" ? "" : window.location.search;
-    router.replace(`${pathname}${query}`, { locale: nextLocale, scroll: false });
+    const suffix = typeof window === "undefined" ? "" : `${window.location.search}${window.location.hash}`;
+    router.replace(`${pathname}${suffix}`, { locale: nextLocale, scroll: false });
     setOpen(false);
   };
 
-  const isDark = mounted && resolvedTheme === "dark";
+  const isDark = !mounted || resolvedTheme === "dark";
 
   return (
     <>

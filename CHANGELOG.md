@@ -20,3 +20,12 @@
 - Aligned the Node.js engine and environment check with the Node.js 26.13.1 LTS runtime reported by Vercel.
 - Added a narrow pnpm `allowBuilds` policy for `@parcel/watcher` and `@swc/core`; no blanket build-script approval.
 - Re-ran JSON, locale parity and TS/TSX syntax checks. Full lint, typecheck and production build remain pending a fresh remote deployment.
+
+
+## 2026-12-03 — CI and locale polish
+
+- Added a GitHub Actions quality gate using Node.js 26.13.1 LTS and pnpm 12.25.1.
+- Added automatic initial pnpm lockfile generation and commit on `main`; subsequent installs are frozen.
+- CI now runs the repository check pipeline and a production Turbopack build.
+- Locale switching now preserves both query strings and URL hash fragments.
+- Command Palette theme state now matches the Theme Toggle hydration fallback.

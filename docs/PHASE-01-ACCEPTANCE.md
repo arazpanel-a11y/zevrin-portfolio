@@ -16,16 +16,17 @@
 - [x] Zod schemas, external JSON content collections and public environment validation
 - [x] Metadata, robots and sitemap foundations
 - [x] AGENTS, README, CHANGELOG and architecture docs
+- [x] GitHub Actions quality gate with pinned Node/pnpm and lockfile generation
 
 ## Verification
 
 - [x] JSON files parse
 - [x] TypeScript/TSX syntax transpilation check (46 files)
 - [x] ZIP archive integrity check
-- [ ] Dependency installation — blocked by DNS/network restrictions in artifact environment
+- [ ] Dependency installation — delegated to GitHub Actions because the artifact environment cannot resolve the npm registry
 - [ ] Full TypeScript typecheck — requires installed project dependencies
-- [ ] ESLint after the shared hydration-hook correction — requires installed project dependencies and a fresh Vercel run
-- [ ] Next.js production build — requires installed project dependencies
+- [ ] ESLint after the shared hydration-hook correction — runs in GitHub Actions and Vercel
+- [ ] Next.js production build — runs in GitHub Actions and Vercel
 - [ ] Browser E2E and Lighthouse — scheduled for Phase 05
 
 Do not mark Phase 01 as build-verified until the pending commands pass in an environment that can access the npm registry.

@@ -14,8 +14,8 @@ export function LanguageSwitcher() {
   const nextLocale: AppLocale = locale === "fa" ? "en" : "fa";
 
   function switchLocale() {
-    const query = typeof window === "undefined" ? "" : window.location.search;
-    router.replace(`${pathname}${query}`, { locale: nextLocale, scroll: false });
+    const suffix = typeof window === "undefined" ? "" : `${window.location.search}${window.location.hash}`;
+    router.replace(`${pathname}${suffix}`, { locale: nextLocale, scroll: false });
   }
 
   return (
