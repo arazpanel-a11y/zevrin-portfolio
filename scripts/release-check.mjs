@@ -1,0 +1,7 @@
+import fs from "node:fs";import process from "node:process";
+const required=["package.json","pnpm-lock.yaml","src/app/[locale]/layout.tsx","src/app/manifest.ts","src/app/opengraph-image.tsx","src/app/robots.ts","src/app/sitemap.ts","src/app/api/ai/route.ts","src/app/api/contact/route.ts","src/lib/seo/metadata.ts","vercel.json",".env.example"];
+let failed=false;for(const f of required){if(!fs.existsSync(f)){console.error(`Missing: ${f}`);failed=true}}
+const pkg=JSON.parse(fs.readFileSync("package.json","utf8"));for(const dep of ["next","react","openai","@supabase/ssr","zod"]){if(!pkg.dependencies?.[dep]){console.error(`Missing dependency: ${dep}`);failed=true}}
+const vercel=JSON.parse(fs.readFileSync("vercel.json","utf8"));const names=new Set(vercel.headers?.[0]?.headers?.map(x=>x.key)||[]);for(const h of ["Content-Security-Policy","Strict-Transport-Security","X-Frame-Options","X-Content-Type-Options","Referrer-Policy"]){if(!names.has(h)){console.error(`Missing security header: ${h}`);failed=true}}
+const env=fs.readFileSync(".env.example","utf8");for(const key of ["NEXT_PUBLIC_SITE_URL","NEXT_PUBLIC_SUPABASE_URL","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY","SUPABASE_SERVICE_ROLE_KEY","OPENAI_API_KEY"]){if(!env.includes(key)){console.error(`Missing env template key: ${key}`);failed=true}}
+if(failed)process.exit(1);console.log("ZEVRIN release structure, dependencies, SEO, and security headers verified.");
